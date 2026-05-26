@@ -123,7 +123,7 @@ export const updateProfile = async (req, res) => {
                         const updatedUser = await User.findByIdAndUpdate(
                                     req.user.id,
                                     { name, address },
-                                    { new: true }  // returns the updated user instead of the old one
+                                    { new: true }
                         ).select('-password');
 
                         return res.status(200).json({

@@ -202,7 +202,7 @@ export const deleteProduct = async (req, res) => {
             }
 };
 
-// GET PRODUCT BY CATEGORY :cat
+// GET PRODUCT BY CATEGORY:cat
 export const getProductsByCategory = async (req, res) => {
             try {
                         // get category from URL
