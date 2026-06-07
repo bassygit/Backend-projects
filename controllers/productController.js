@@ -30,8 +30,8 @@ export const getAllProducts = async (req, res) => {
                         // filter by price range
                         if (req.query.minPrice || req.query.maxPrice) {
                                     filter.price = {};
-                                    if (req.query.minPrice) filter.price.$gte = parseInt(req.query.minPrice); // greater than or equal
-                                    if (req.query.maxPrice) filter.price.$lte = parseInt(req.query.maxPrice); // less than or equal
+                                    if (req.query.minPrice) filter.price.$gte = parseInt(req.query.minPrice);
+                                    if (req.query.maxPrice) filter.price.$lte = parseInt(req.query.maxPrice);
                         }
 
                         // filter by stock (only show products that are available on my site)

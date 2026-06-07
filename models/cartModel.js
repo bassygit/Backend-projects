@@ -6,26 +6,35 @@ const cartItemSchema = new mongoose.Schema({
                         ref: 'Product',
                         required: true
             },
+            name: {
+                        type: String,
+                        required: true
+            },
+            price: {
+                        type: Number,
+                        reuired: true
+            },
             quantity: {
                         type: Number,
                         required: true,
                         min: 1,
                         default: 1
             },
-            price: {
-                        type: Number,
-                        required: true
-            } // snapshot of price at time of add
+            image: {
+                        type: String
+            },
 });
+
 const cartSchema = new mongoose.Schema({
             user: {
                         type: mongoose.Schema.Types.ObjectId,
                         ref: 'User',
-                        required: true
+                        required: true,
+                        unique: true
             },
             items: [cartItemSchema],
 
-            totalPrice: {
+            totalAmount: {
                         type: Number,
                         default: 0
             }

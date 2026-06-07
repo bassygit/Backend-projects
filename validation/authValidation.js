@@ -2,18 +2,18 @@ import Joi from 'joi';
 
 // Register Schema
 export const registerSchema = Joi.object({
-            name: Joi.string().trim().required().messages({
+            name: Joi.string().min(2).max(30).trim().required().messages({
                         'string.empty': 'Name is required',
                         'any.required': 'Name is required'
             }),
 
-            email: Joi.string().email().lowercase().required().messages({
+            email: Joi.string().trim().email().lowercase().required().messages({
                         'string.email': 'Please provide a valid email',
                         'string.empty': 'Email is required',
                         'any.required': 'Email is required'
             }),
 
-            password: Joi.string().min(6).required().messages({
+            password: Joi.string().trim().min(6).required().messages({
                         'string.min': 'Password must be at least 6 characters',
                         'string.empty': 'Password is required',
                         'any.required': 'Password is required'
@@ -40,13 +40,13 @@ export const registerSchema = Joi.object({
 
 // Login Schema
 export const loginSchema = Joi.object({
-            email: Joi.string().email().lowercase().required().messages({
+            email: Joi.string().email().lowercase().trim().required().messages({
                         'string.email': 'Please provide a valid email',
                         'string.empty': 'Email is required',
                         'any.required': 'Email is required'
             }),
 
-            password: Joi.string().required()
+            password: Joi.string().trim().required()
                         .messages({
                                     'string.empty': 'Password is required',
                                     'any.required': 'Password is required'
@@ -57,24 +57,24 @@ export const loginSchema = Joi.object({
 
 // Validation schema for updating the profile 
 export const updateProfileSchema = Joi.object({
-            name: Joi.string().trim().required().messages({
+            name: Joi.string().min(2).max(30).trim().required().messages({
                         'string.empty': 'Name is required',
                         'any.required': 'Name is required'
             }),
             address: Joi.object({
-                        street: Joi.string().trim().required().messages({
+                        street: Joi.string().min(2).max(500).trim().required().messages({
                                     'string.empty': 'Street cannot be empty',
                                     'any.required': 'street is required'
                         }),
-                        city: Joi.string().trim().required().messages({
+                        city: Joi.string().min(2).max(500).trim().required().messages({
                                     'string.empty': 'City cannot be empty',
                                     'any.required': 'city is required'
                         }),
-                        state: Joi.string().trim().required().messages({
+                        state: Joi.string().min(2).max(500).trim().required().messages({
                                     'string.empty': 'State cannot be empty',
                                     'any.required': 'state is required'
                         }),
-                        country: Joi.string().trim().required().messages({
+                        country: Joi.string().min(2).max(500).trim().required().messages({
                                     'string.empty': 'Country cannot be empty',
                                     'any.required': 'Country is required'
                         })
@@ -84,11 +84,11 @@ export const updateProfileSchema = Joi.object({
 
 //Validation schema for changing passowrd
 export const changePasswordSchema = Joi.object({
-            currentPassword: Joi.string().required().messages({
+            currentPassword: Joi.string().trim().required().messages({
                         'string.empty': 'Current password is required',
                         'any.required': 'Current password is required'
             }),
-            newPassword: Joi.string().min(6).required().messages({
+            newPassword: Joi.string().trim().min(6).required().messages({
                         'string.min': 'New password must be at least 6 characters long',
                         'string.empty': 'New password is required',
                         'any.required': 'New password is required'

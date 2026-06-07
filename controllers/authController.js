@@ -18,7 +18,7 @@ export const registerUser = async (req, res) => {
                         const existingUser = await User.findOne({ email })
 
                         if (existingUser) {
-                                    return res.status(400).json({
+                                    return res.status(409).json({
                                                 success: false,
                                                 message: `User with ${email} already exists`
                                     })
@@ -46,7 +46,7 @@ export const loginUser = async (req, res) => {
             const { email, password } = req.body
 
             if (!email || !password) {
-                        return res.status(400).json({
+                        return res.status(401).json({
                                     success: false,
                                     message: 'Email and password is required'
                         })
@@ -79,7 +79,7 @@ export const loginUser = async (req, res) => {
 
                         const token = await generateToken(payload, '1h')
 
-                        return res.json({
+                        return res.status(200).json({
                                     success: true,
                                     message: 'User logged in successfully',
                                     token
@@ -114,7 +114,7 @@ export const getProfile = async (req, res) => {
 };
 
 
-// UPDATE PROFILE (name and address only)
+// UPDATE PROFILE 
 export const updateProfile = async (req, res) => {
             try {
                         const { name, address } = req.body;
